@@ -1,0 +1,79 @@
+.container {
+    position: fixed;
+    top: 80px;               
+    right: 20px;
+    width: 320px;
+    height: calc(100vh - 100px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.container::-webkit-scrollbar {
+    width: 0;
+}
+
+.item {
+    position: relative;
+    background: linear-gradient(180deg, #182237, #253352);
+    padding: 16px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.bgContainer {
+    position: absolute;
+    bottom: -10px;
+    right: -10px;
+    width: 140px;
+    height: 140px;
+}
+
+.bg {
+    object-fit: contain;
+    opacity: 0.25;
+}
+
+.texts {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.notification {
+    font-size: 13px;
+    font-weight: 600;
+    color: #a5b4fc;
+}
+
+.title {
+    font-size: 17px;
+    font-weight: 600;
+    color: white;
+    line-height: 1.4;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: var(--textSoft);
+}
+
+.desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--textSoft);
+}
+
+.button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background-color: rgb(221, 57, 221);
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    width: fit-content;
+}

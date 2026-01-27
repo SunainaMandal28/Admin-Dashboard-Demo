@@ -1,0 +1,39 @@
+.container{
+    background-color: var(--bgSoft);
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;          
+    gap: 20px;                    
+    cursor: pointer;
+    width: 100%;
+    max-width: 420px;            
+}
+
+.container:hover{
+    background-color:#2e374a;
+}
+
+.text{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;                   
+}
+
+.number{
+    font-size: 26px;              
+    font-weight: 600;    
+}
+
+.details{
+    font-size: 14px;
+    font-weight: 300;
+}
+
+.positive{
+    color: limegreen;
+}
+
+.negative{
+    color: red;
+}

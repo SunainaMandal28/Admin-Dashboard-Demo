@@ -1,7 +1,34 @@
-/** @type {import('next').NextConfig} */
+
+// const nextConfig = {
+//   images: {
+//     remotePatterns: [
+//       {
+//         protocol: "https",
+//         hostname: "images.pexels.com",
+//       },
+//       {
+//         protocol: "https",
+//         hostname: "up.yimg.com",
+//       },
+//     ],
+//   },
+// };
+
+// export default nextConfig;
+
 const nextConfig = {
-  /* config options here */
-  reactCompiler: true,
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "images.pexels.com",
+      },
+      {
+        protocol: "https",
+        hostname: "up.yimg.com",
+      },
+    ],
+  },
 };
 
 export default nextConfig;
