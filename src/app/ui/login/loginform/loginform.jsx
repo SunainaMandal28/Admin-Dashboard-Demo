@@ -1,18 +1,14 @@
-'use client'
-import { authenticate } from '@/lib/actions'
-import styles from './loginform.module.css'
+"use client";
 
-const LoginForm = () =>{
+import { authenticate } from "@/lib/actions";
+import styles from "./loginform.module.css";
 
+export default function LoginForm() {
   return (
-    <div className={styles.container}>
-      <form action={authenticate} className={styles.form}>
-        <h1>Login</h1>
-        <input type="text" placeholder="username" name="username" />
-        <input type="password" placeholder="password" name="password" />
-        <button type="submit">Login</button>
-      </form>
-    </div>
+    <form action={authenticate} className={styles.form}>
+      <input name="username" />
+      <input name="password" type="password" />
+      <button>Login</button>
+    </form>
   );
-};
-export default LoginForm
+}

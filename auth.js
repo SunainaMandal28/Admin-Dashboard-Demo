@@ -1,63 +1,63 @@
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcrypt";
-import { authConfig } from "./src/app/authconfig";
 import { connectToDB } from "@/lib/utils";
 import { User } from "@/lib/models";
 
-const login = async (credentials) => {
-  try {
-    await connectToDB();
-
-    const user = await User.findOne({
-      username: credentials.username,
-    });
-
-    if (!user) throw new Error("Wrong credentials!");
-
-    const isPasswordCorrect = await bcrypt.compare(
-      credentials.password,
-      user.password
-    );
-
-    if (!isPasswordCorrect)
-      throw new Error("Wrong credentials!");
-
-    return user;
-  } catch (err) {
-    console.log(err);
-    throw new Error("Failed to login!");
-  }
-};
-
-export const { signIn, signOut, auth } = NextAuth({
-  ...authConfig,
+export const { auth, signIn, signOut } = NextAuth({
   providers: [
     CredentialsProvider({
+      name: "Credentials",
+      credentials: {
+        username: { type: "text" },
+        password: { type: "password" },
+      },
+
       async authorize(credentials) {
-        try {
-          const user = await login(credentials);
-          return user;
-        } catch {
-          return null;
-        }
+        if (!credentials?.username || !credentials?.password) return null;
+
+        await connectToDB();
+
+        const user = await User.findOne({ username: credentials.username });
+        if (!user) return null;
+
+        const ok = await bcrypt.compare(
+          credentials.password,
+          user.password
+        );
+        if (!ok) return null;
+
+        // ✅ MUST be plain object
+        return {
+          id: user._id.toString(),
+          username: user.username,
+          img: user.img || null,
+        };
       },
     }),
   ],
-  callbacks:{
-    async jwt({token,user}){
-       if (user){
-        token.username = user.username
-        token.img = user.img
-       } 
-       return token;
+
+  pages: {
+    signIn: "/login",
+  },
+
+  session: {
+    strategy: "jwt",
+  },
+
+  callbacks: {
+    jwt({ token, user }) {
+      if (user) {
+        token.username = user.username;
+        token.img = user.img;
+      }
+      return token;
     },
-    async session({ session, token}){
-       if (token){
-        session.username = token.username
-        session.img = token.img
-       } 
-       return session;
-    }
-  }
+
+    session({ session, token }) {
+      session.user.username = token.username;
+      session.user.img = token.img;
+      return session;
+    },
+  },
 });

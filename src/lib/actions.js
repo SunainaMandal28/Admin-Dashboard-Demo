@@ -1,4 +1,4 @@
- "use server"
+"use server"
 import {Product} from "./models";
 import { revalidatePath } from "next/cache";
 import {User} from "./models";
@@ -147,21 +147,18 @@ export const updateProduct = async (formData) => {
 };
 
 //authenticate
+export async function authenticate(formData) {
+  const { username, password } = Object.fromEntries(formData);
 
-// /lib/actions.js
- export const authenticate = async (formData) => {
-   const { username, password } = Object.fromEntries(formData);
+  const res = await signIn("credentials", {
+    username,
+    password,
+    redirect: false,
+  });
 
-   const res =  signIn("credentials", {
-     redirect: false, 
-     username,
-     password,
-     callbackUrl: "/dashboard",
-   });
+  if (res?.error) {
+    throw new Error("Invalid username or password");
+  }
 
-   if (!res || res.error) {
-  
-     throw new Error("Invalid username or password");
-   }
-   redirect("/dashboard");
-};
+  redirect("/dashboard");
+}
